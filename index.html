@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet Time Machine — Travel Back Through the Web</title>
+<meta name="description" content="Pick a year and travel back in time to experience the internet as it existed then: the sites, the memes, the games, the look and feel.">
+<meta property="og:title" content="Internet Time Machine — Built for the POIDH bounty">
+<meta property="og:description" content="Travel back through internet history, from the first website to the social-media age.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font, Verdana, sans-serif); background: var(--bg, #000080); color: var(--fg, #fff); min-height: 100vh; transition: background .4s, color .4s; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 18px 14px 40px; }
+  header { text-align: center; padding: 18px 8px 6px; }
+  h1 { font-size: clamp(26px, 6vw, 44px); letter-spacing: 1px; }
+  .sub { margin-top: 6px; font-size: 14px; opacity: .85; }
+  .dial { text-align: center; margin: 14px 0 4px; font-size: 13px; opacity: .8; }
+  .years { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 20px; }
+  .years button { font: inherit; font-size: 15px; font-weight: bold; padding: 9px 14px; border: 3px outset var(--btn-border, #ccc); background: var(--btn-bg, #e0e0e0); color: var(--btn-fg, #000); cursor: pointer; border-radius: var(--btn-radius, 0); }
+  .years button.active { background: var(--accent, #ff0); color: #000; border-style: inset; }
+  .card { background: var(--card, rgba(255,255,255,.12)); border: 2px solid var(--card-border, rgba(255,255,255,.4)); border-radius: var(--card-radius, 0); padding: 18px; margin-bottom: 16px; }
+  .era-tag { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: .8; }
+  h2 { font-size: clamp(22px, 5vw, 32px); margin: 4px 0 10px; }
+  .look { font-style: italic; margin-bottom: 12px; line-height: 1.5; }
+  h3 { font-size: 15px; letter-spacing: 1px; text-transform: uppercase; margin: 14px 0 6px; color: var(--accent, #ff0); }
+  ul { margin-left: 20px; line-height: 1.65; }
+  li { margin-bottom: 4px; }
+  .fact { background: var(--fact-bg, rgba(0,0,0,.25)); border-left: 4px solid var(--accent, #ff0); padding: 10px 12px; margin-top: 14px; line-height: 1.5; font-size: 14px; }
+  .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  .nav button { font: inherit; padding: 10px 16px; cursor: pointer; border: 3px outset var(--btn-border, #ccc); background: var(--btn-bg, #e0e0e0); color: var(--btn-fg, #000); border-radius: var(--btn-radius, 0); }
+  .nav button:disabled { opacity: .4; cursor: default; }
+  footer { text-align: center; font-size: 12.5px; line-height: 1.7; opacity: .85; margin-top: 26px; }
+  footer a { color: inherit; }
+  .counter { text-align: center; font-size: 13px; margin-top: 10px; opacity: .8; }
+  /* era themes */
+  body.e1993 { --bg:#fff; --fg:#000; --font:"Times New Roman",serif; --card:#fff; --card-border:#000; --accent:#0000ee; --btn-bg:#fff; --btn-fg:#0000ee; --btn-border:#000; --fact-bg:#eee; }
+  body.e1995 { --bg:#000080; --fg:#fff; --font:Verdana,sans-serif; --card:#0000a0; --card-border:#00ffff; --accent:#ffff00; --btn-bg:#c0c0c0; --btn-fg:#000; --fact-bg:rgba(0,0,0,.3); }
+  body.e1999 { --bg:#ff00ff; --fg:#ffff00; --font:"Comic Sans MS","Comic Sans",cursive; --card:#000080; --card-border:#ffff00; --accent:#00ff00; --btn-bg:#ffff00; --btn-fg:#ff00ff; --fact-bg:rgba(0,0,0,.35); }
+  body.e2004 { --bg:#eef3f8; --fg:#1d2d50; --font:Verdana,sans-serif; --card:#fff; --card-border:#3b5998; --accent:#3b5998; --btn-bg:#3b5998; --btn-fg:#fff; --btn-border:#2d4373; --fact-bg:#e7ebf2; }
+  body.e2007 { --bg:linear-gradient(135deg,#4a90d9,#7ed321); --fg:#fff; --font:"Trebuchet MS",sans-serif; --card:rgba(255,255,255,.18); --card-border:rgba(255,255,255,.6); --card-radius:14px; --btn-radius:20px; --accent:#fff200; --btn-bg:#fff; --btn-fg:#2b6cb0; --fact-bg:rgba(0,0,0,.25); }
+  body.e2010 { --bg:#f4f4f4; --fg:#262626; --font:Helvetica,Arial,sans-serif; --card:#fff; --card-border:#dbdbdb; --card-radius:8px; --accent:#e1306c; --btn-bg:#fff; --btn-fg:#262626; --btn-border:#dbdbdb; --fact-bg:#fafafa; }
+  body.e2015 { --bg:#1b1b2f; --fg:#e0e0e0; --font:Helvetica,Arial,sans-serif; --card:#262640; --card-border:#6c5ce7; --card-radius:10px; --accent:#a29bfe; --btn-bg:#6c5ce7; --btn-fg:#fff; --fact-bg:rgba(0,0,0,.3); }
+  body.e2020 { --bg:#0f0f0f; --fg:#f1f1f1; --font:Roboto,Arial,sans-serif; --card:#212121; --card-border:#3d3d3d; --card-radius:12px; --accent:#ff0000; --btn-bg:#272727; --btn-fg:#fff; --btn-border:#555; --fact-bg:#181818; }
+</style>
+</head>
+<body class="e1993">
+<div class="wrap">
+  <header>
+    <h1>🕰️ Internet Time Machine</h1>
+    <p class="sub">Pick a year. Travel back. Feel what the internet was like before your time.</p>
+  </header>
+  <p class="dial" id="dial">📞 dialling up… 56k modem noises… connected!</p>
+  <div class="years" id="years"></div>
+  <div class="card">
+    <div class="era-tag" id="eraTag"></div>
+    <h2 id="eraTitle"></h2>
+    <p class="look" id="eraLook"></p>
+    <h3>🌐 Top sites &amp; services</h3>
+    <ul id="eraSites"></ul>
+    <h3>😂 Memes &amp; moments</h3>
+    <ul id="eraMemes"></ul>
+    <h3>🎮 Games &amp; fun</h3>
+    <ul id="eraGames"></ul>
+    <div class="fact" id="eraFact"></div>
+  </div>
+  <div class="nav">
+    <button id="prevBtn">⬅ Earlier</button>
+    <button id="nextBtn">Later ➡</button>
+  </div>
+  <p class="counter" id="counter"></p>
+  <footer>
+    Built for the POIDH bounty <a href="https://poidh.xyz/base/bounty/1585">“Build an internet nostalgia machine”</a> (poidh.xyz, Base).<br>
+    Open source (MIT): <a href="https://github.com/sitopberkah-blip/nostalgia-machine-poidh">github.com/sitopberkah-blip/nostalgia-machine-poidh</a><br>
+    Historical facts sourced from Wikipedia, CERN (info.cern.ch), the Internet Archive (archive.org) and Britannica.
+  </footer>
+</div>
+<script>
+const ERAS = [
+ { year: 1993, cls: "e1993", tag: "The beginning", title: "1993 — The Web Wakes Up",
+   look: "Plain black text on white. No images, no colours, no ads — just underlined blue links. The first website (info.cern.ch, 1991) is two years old, and Mosaic just made the web visual.",
+   sites: ["info.cern.ch — the very first website", "Mosaic — the first popular graphical browser", "Yahoo! is still a year away; directories rule"],
+   memes: ["The dancing baby doesn't exist yet", "Emoticons :-) are the cutting edge of expression", "Chain emails are the original viral content"],
+   games: ["MUDs and text adventures", "DOOM (released Dec 1993) — shareware floppy disks", "Minesweeper, bundled with Windows 3.1"],
+   fact: "Did you know? In 1993 there were only about 130 websites in the entire world. Sources: CERN, Wikipedia." },
+ { year: 1995, cls: "e1995", tag: "Dial-up era", title: "1995 — You've Got Mail",
+   look: "Blue backgrounds, yellow text, visitor counters and 'under construction' GIFs. Every page screams. Your 28.8k modem sings for a minute before anything loads — and nobody may use the phone.",
+   sites: ["Yahoo! — the human-edited directory of the web", "Amazon & eBay (as AuctionWeb) are founded", "Internet Explorer 1.0 ships with Windows 95", "GeoCities gives everyone a free homepage"],
+   memes: ["'You've Got Mail' — AOL's iconic greeting", "The Hampster Dance (1998, but the spirit starts here)", "Dancing GIFs and MIDI music on every homepage"],
+   games: ["DOOM II and Warcraft II over dial-up", "Shockwave games in the browser", "Solitaire — the office worker's secret"],
+   fact: "Did you know? In 1995 only ~16 million people (0.4% of humanity) were online. Sources: ITU, Wikipedia." },
+ { year: 1999, cls: "e1999", tag: "Peak GeoCities", title: "1999 — Glitter, Guestbooks & Y2K Panic",
+   look: "Neon on neon. Comic Sans everywhere. Animated 'under construction' signs, hit counters, guestbooks you had to sign, and a MIDI file autoplaying whether you liked it or not.",
+   sites: ["GeoCities — millions of personal homepages", "Napster launches: music piracy goes mainstream", "ICQ ('uh-oh!') and MSN Messenger", "Blogger launches — anyone can publish"],
+   memes: ["'All your base are belong to us' (2000, born from a 1991 game)", "The Y2K bug: will planes fall from the sky?", "Dancing Baby becomes the first viral video-ish thing"],
+   games: ["Counter-Strike mod (1999) changes shooters forever", "The Sims is still a year away; RollerCoaster Tycoon rules", "Pokémon Red/Blue on Game Boy Color"],
+   fact: "Did you know? Yahoo! bought GeoCities in 1999 for $3.57 billion. Sources: Wikipedia, Britannica." },
+ { year: 2004, cls: "e2004", tag: "Web 2.0 begins", title: "2004 — The Social Web Arrives",
+   look: "Clean blue-and-white layouts, rounded corners, 'beta' tags on everything. The web stops being pages you read and becomes places you live in — profiles, friends, comments.",
+   sites: ["Facebook launches at Harvard (Feb 2004)", "Gmail invites become the hottest currency", "Flickr and the dawn of photo sharing", "Wikipedia passes 1 million articles (Sep 2004)"],
+   memes: ["'Numa Numa' — the first true viral video star", "Star Wars Kid (2003) — fame nobody asked for", "lolcats are brewing on 4chan (founded 2003)"],
+   games: ["World of Warcraft launches (Nov 2004)", "Half-Life 2 and the Steam era begins", "Flash games: Newgrounds, Miniclip, AddictingGames"],
+   fact: "Did you know? Gmail launched on April 1st, 2004 — everyone assumed it was a joke. Sources: Wikipedia, Google." },
+ { year: 2007, cls: "e2007", tag: "The iPhone year", title: "2007 — Video, Mobile & Rickrolls",
+   look: "Glossy gradients, reflections, big rounded buttons — Web 2.0 at its shiniest. YouTube is a household name, and a phone can finally browse the real web.",
+   sites: ["iPhone launches (Jun 2007) — the mobile internet begins", "YouTube, bought by Google in 2006, explodes", "Twitter (2006) finds its voice; hashtags arrive in Aug 2007", "Tumblr launches — fandoms move in"],
+   memes: ["Rickrolling peaks — never gonna give you up", "'Charlie bit my finger' (May 2007)", "Advice Animals and LOLcats go mainstream"],
+   games: ["Wii Sports — everyone bowls in the living room", "Portal (2007): 'the cake is a lie'", "Club Penguin — virtual worlds for kids"],
+   fact: "Did you know? The first iPhone had no App Store — Steve Jobs wanted web apps only. Sources: Wikipedia, Apple." },
+ { year: 2010, cls: "e2010", tag: "The feed takes over", title: "2010 — Feeds, Filters & Angry Birds",
+   look: "Minimal, white, endless scroll. Everything is a feed now. Photos get vintage filters, games live on your phone, and the 'like' button quietly rewires the internet.",
+   sites: ["Instagram launches (Oct 2010)", "iPad launches — tablets are a thing", "Pinterest and the infinite pinboard", "Netflix streaming starts to kill the DVD"],
+   memes: ["'Double Rainbow' guy (Jun 2010)", "Advice Animals: Success Kid, Bad Luck Brian", "Bed Intruder Song — Auto-Tune the News"],
+   games: ["Angry Birds (2009) becomes a global obsession", "Minecraft alpha — blocks take over the world", "FarmVille: your aunt is now a gamer"],
+   fact: "Did you know? Instagram hit 1 million users in just two months. Sources: Wikipedia, Instagram." },
+ { year: 2015, cls: "e2015", tag: "The meme economy", title: "2015 — Streams, Snaps & the Dress",
+   look: "Dark themes, purple gradients, autoplay video everywhere. The internet is now mostly on phones, mostly video, and mostly arguing about a dress.",
+   sites: ["Snapchat Stories change social media forever", "Periscope & Meerkat: livestreaming goes mobile", "Discord launches — gamers get a home", "YouTube passes 1 billion hours watched daily (by 2017)"],
+   memes: ["The Dress: blue-black or white-gold? (Feb 2015)", "Doge, 'Netflix and chill', and the crying Jordan", "'Left Shark' steals the Super Bowl halftime show"],
+   games: ["Rocket League and the rise of esports", "Undertale (2015) — a tiny indie that broke hearts", "Fallout 4 and The Witcher 3 dominate"],
+   fact: "Did you know? 'The Dress' was viewed 4.4 million times in its first 24 hours. Sources: Wikipedia, BuzzFeed." },
+ { year: 2020, cls: "e2020", tag: "Everything goes remote", title: "2020 — The Internet Moves In",
+   look: "Dark mode, short video, algorithmic feeds. The whole world works, studies, dates and parties from a bedroom — and the internet, for better or worse, becomes the town square.",
+   sites: ["Zoom becomes a verb overnight", "TikTok explodes past 1 billion downloads", "Clubhouse, then everyone copies audio rooms", "Among Us: a 2018 game becomes a 2020 phenomenon"],
+   memes: ["Bernie Sanders in mittens (2021, spirit of 2020)", "Animal Crossing island tours", "'We're all in this together' — the corporate email era"],
+   games: ["Animal Crossing: New Horizons — island life for all", "Among Us — trust no one", "Fall Guys — jelly-bean chaos"],
+   fact: "Did you know? Global internet users passed 4.5 billion in 2020 — over half of humanity. Sources: ITU, Wikipedia." }
+];
+let idx = 0, visited = new Set([0]);
+const $ = id => document.getElementById(id);
+const yearsEl = $("years");
+ERAS.forEach((e, i) => {
+  const b = document.createElement("button");
+  b.textContent = e.year; b.onclick = () => show(i);
+  yearsEl.appendChild(b);
+});
+function show(i) {
+  idx = i; visited.add(i);
+  const e = ERAS[i];
+  document.body.className = e.cls;
+  $("eraTag").textContent = e.tag;
+  $("eraTitle").textContent = e.title;
+  $("eraLook").textContent = e.look;
+  const fill = (id, arr) => { $(id).innerHTML = arr.map(x => "<li>" + x + "</li>").join(""); };
+  fill("eraSites", e.sites); fill("eraMemes", e.memes); fill("eraGames", e.games);
+  $("eraFact").textContent = e.fact;
+  $("counter").textContent = "Eras visited: " + visited.size + " / " + ERAS.length + (visited.size === ERAS.length ? " — certified time traveller! 🏆" : "");
+  [...yearsEl.children].forEach((b, j) => b.classList.toggle("active", j === i));
+  $("prevBtn").disabled = i === 0;
+  $("nextBtn").disabled = i === ERAS.length - 1;
+  $("dial").textContent = i === 0 ? "📞 dialling up… 56k modem noises… connected!" :
+    "📡 You are now in " + e.year + ". The web looks… different, doesn't it?";
+}
+$("prevBtn").onclick = () => { if (idx > 0) show(idx - 1); };
+$("nextBtn").onclick = () => { if (idx < ERAS.length - 1) show(idx + 1); };
+show(0);
+</script>
+</body>
+</html>
